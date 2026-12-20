@@ -1,4 +1,1 @@
-allowBuilds:
-  "@parcel/watcher": true
-  "@swc/core": false
 minimumReleaseAge: 4320

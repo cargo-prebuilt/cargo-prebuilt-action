@@ -1,4 +1,4 @@
-import { jest } from "@jest/globals";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 //const { run } = await import('../src/main.js')
 
@@ -6,7 +6,7 @@ describe("main.ts", () => {
   beforeEach(() => {});
 
   afterEach(() => {
-    jest.resetAllMocks();
+    vi.resetAllMocks();
   });
 
   it("null", async () => {

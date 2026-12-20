@@ -24,15 +24,16 @@
   },
   "scripts": {
     "bundle": "pnpm run format:write && pnpm run package",
-    "ci-test": "NODE_OPTIONS=--experimental-vm-modules NODE_NO_WARNINGS=1 pnpm exec jest",
-    "format:write": "pnpm exec oxfmt",
-    "format:check": "pnpm exec oxfmt --check",
-    "lint": "pnpm exec oxlint --deny-warnings",
-    "typecheck": "pnpm exec tsc",
+    "ci-test": "vp test run",
+    "check": "vp check",
+    "format:write": "vp fmt",
+    "format:check": "vp fmt --check",
+    "lint": "vp lint --deny-warnings",
+    "typecheck": "tsc",
     "local-action": "pnpm exec @github/local-action . src/main.ts .env",
-    "package": "pnpm exec rollup --config rollup.config.ts",
-    "package:watch": "pnpm run package -- --watch",
-    "test": "NODE_OPTIONS=--experimental-vm-modules NODE_NO_WARNINGS=1 pnpm exec jest",
+    "package": "vp pack",
+    "package:watch": "vp pack --watch",
+    "test": "vp test run",
     "all": "pnpm run format:write && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run package"
   },
   "devDependencies": {
@@ -40,23 +41,11 @@
     "@actions/exec": "^3.0.0",
     "@actions/io": "^3.0.2",
     "@actions/tool-cache": "^4.0.0",
-    "@jest/globals": "^30.5.2",
-    "@rollup/plugin-commonjs": "^29.1.2",
-    "@rollup/plugin-node-resolve": "^16.1.0",
-    "@rollup/plugin-swc": "^0.5.1",
-    "@swc/core": "^1.16.31",
-    "@swc/jest": "^0.2.39",
-    "@types/jest": "^30.0.0",
     "@types/node": "^26.6.12",
-    "jest": "^30.5.2",
+    "@vitest/coverage-v8": "5.1.2",
     "make-coverage-badge": "^1.2.0",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0",
-    "rollup": "^5.0.2",
-    "typescript": "^7.1.2"
-  },
-  "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "^5.0.2"
+    "typescript": "^7.1.2",
+    "vite-plus": "^1.11.0"
   },
   "engines": {
     "node": ">=24",

@@ -1,10 +1,11 @@
-import { jest } from "@jest/globals";
+import { describe, expect, it, vi } from "vite-plus/test";
 
-const getExecOutput =
-  jest.fn<() => Promise<{ exitCode: number; stdout: string; stderr: string }>>();
-jest.unstable_mockModule("@actions/exec", () => ({ getExecOutput }));
+const { getExecOutput } = vi.hoisted(() => ({
+  getExecOutput: vi.fn<() => Promise<{ exitCode: number; stdout: string; stderr: string }>>(),
+}));
+vi.mock("@actions/exec", () => ({ getExecOutput }));
 
-const { compareVersions, getVersions } = await import("../src/utils.js");
+import { compareVersions, getVersions } from "../src/utils.js";
 
 describe("compareVersions", () => {
   it("compares parts numerically", () => {
