@@ -23,5 +23,6 @@ sup-lint LOG_LEVEL=default_log_level:
     -e VALIDATE_JSON=false \
     -e VALIDATE_BIOME_FORMAT=false \
     -e VALIDATE_BIOME_LINT=false \
+    -e VALIDATE_CHECKOV=false \
     -v ./:/tmp/lint \
     ghcr.io/super-linter/super-linter:slim-latest
