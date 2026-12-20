@@ -30,13 +30,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Install cargo-prebuilt
         uses: cargo-prebuilt/cargo-prebuilt-action@v5
         with:
-          pkgs: just,rtx-cli@1.34.1
+          pkgs: just,mise@2026.8.7
 ```
 
 or
@@ -51,7 +51,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Install cargo-prebuilt
@@ -71,7 +71,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Install cargo-prebuilt
