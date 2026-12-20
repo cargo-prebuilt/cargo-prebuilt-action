@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import { sep } from 'node:path'
 import * as core from '@actions/core'
 import * as exec from '@actions/exec'
+import * as io from '@actions/io'
 import { currentTarget, downloadFileWithErr, getVersions } from './utils.js'
 import { DL_URL, INSTALL_DIR, TMP_DIR } from './vals.js'
 import { verifyFileHash } from './sha256.js'
@@ -116,7 +117,8 @@ export async function run(): Promise<void> {
       tmpBin += '.exe'
       finalBin += '.exe'
     }
-    await exec.exec(`mv ${tmpBin} ${finalBin}`)
+    await io.mkdirP(`${INSTALL_DIR}`)
+    await io.mv(tmpBin, finalBin, { force: true })
 
     core.addPath(INSTALL_DIR)
     core.info(`Installed cargo-prebuilt@${prebuiltVersion} at ${finalBin}`)

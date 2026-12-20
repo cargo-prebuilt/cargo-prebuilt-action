@@ -139,6 +139,6 @@ jobs:
           persist-credentials: false
       - uses: ./
         with:
-          prebuilt-version: '0.7.4'
+          prebuilt-version: '0.7.6'
           prebuilt-verify: minisign
           pkgs: just,bat,cargo-asm,zoxide
