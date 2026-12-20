@@ -32,7 +32,8 @@ export default defineConfig({
     format: "esm",
     platform: "node",
     fixedExtension: false,
-    sourcemap: true,
+    // Node does not load source maps for actions, so don't ship one.
+    sourcemap: false,
     dts: false,
     // Bundling every dependency is intended here.
     deps: { onlyBundle: false },

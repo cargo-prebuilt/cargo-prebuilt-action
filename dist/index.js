@@ -17627,5 +17627,3 @@ async function run() {
 // src/index.ts
 run();
 export {};
-
-//# sourceMappingURL=index.js.map
