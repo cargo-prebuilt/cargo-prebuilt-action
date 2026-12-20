@@ -116,13 +116,13 @@ See [action.yml](action.yml) for all options.
 See [action.yml](action.yml)
 
 - ```yaml
-  prebuilt-version: 'Cargo prebuilt version that was installed'
+  prebuilt-version: "Cargo prebuilt version that was installed"
   ```
 
 - ```yaml
-  prebuilt-target: 'Cargo prebuilt target that was installed'
+  prebuilt-target: "Cargo prebuilt target that was installed"
   ```
 
 - ```yaml
-  out: 'Stdout of cargo-prebuilt if it downloaded any tools'
+  out: "Stdout of cargo-prebuilt if it downloaded any tools"
   ```

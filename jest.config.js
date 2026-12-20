@@ -1,13 +1,13 @@
 // See: https://jestjs.io/docs/configuration
 
-/** @type {import('ts-jest').JestConfigWithTsJest} **/
+/** @type {import('jest').Config} **/
 export default {
   clearMocks: true,
   collectCoverage: true,
-  collectCoverageFrom: ['./src/**'],
-  coverageDirectory: './coverage',
-  coveragePathIgnorePatterns: ['/node_modules/', '/dist/'],
-  coverageReporters: ['json-summary', 'text', 'lcov'],
+  collectCoverageFrom: ["./src/**"],
+  coverageDirectory: "./coverage",
+  coveragePathIgnorePatterns: ["/node_modules/", "/dist/"],
+  coverageReporters: ["json-summary", "text", "lcov"],
   // Uncomment the below lines if you would like to enforce a coverage threshold
   // for your action. This will fail the build if the coverage is below the
   // specified thresholds.
@@ -19,22 +19,26 @@ export default {
   //     statements: 100
   //   }
   // },
-  extensionsToTreatAsEsm: ['.ts'],
-  moduleFileExtensions: ['ts', 'js'],
-  preset: 'ts-jest',
-  reporters: ['default'],
-  resolver: 'ts-jest-resolver',
-  testEnvironment: 'node',
-  testMatch: ['**/*.test.ts'],
-  testPathIgnorePatterns: ['/dist/', '/node_modules/'],
-  transform: {
-    '^.+\\.ts$': [
-      'ts-jest',
-      {
-        tsconfig: 'tsconfig.eslint.json',
-        useESM: true
-      }
-    ]
+  extensionsToTreatAsEsm: [".ts"],
+  moduleFileExtensions: ["ts", "js"],
+  // Sources import siblings as `./foo.js` (NodeNext style), map those to `./foo`.
+  moduleNameMapper: {
+    "^(\\.{1,2}/.*)\\.js$": "$1",
   },
-  verbose: true
-}
+  reporters: ["default"],
+  testEnvironment: "node",
+  testMatch: ["**/*.test.ts"],
+  testPathIgnorePatterns: ["/dist/", "/node_modules/"],
+  transform: {
+    "^.+\\.ts$": [
+      "@swc/jest",
+      {
+        jsc: {
+          parser: { syntax: "typescript" },
+          target: "es2022",
+        },
+      },
+    ],
+  },
+  verbose: true,
+};

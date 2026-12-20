@@ -12,7 +12,7 @@ on:
         default: false
         required: true
   schedule:
-    - cron: '0 10 * * 3' # 10 UTC on Weds
+    - cron: "0 10 * * 3" # 10 UTC on Weds
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

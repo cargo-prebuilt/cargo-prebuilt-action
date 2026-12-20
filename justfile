@@ -24,5 +24,17 @@ sup-lint LOG_LEVEL=default_log_level:
     -e VALIDATE_BIOME_FORMAT=false \
     -e VALIDATE_BIOME_LINT=false \
     -e VALIDATE_CHECKOV=false \
+    -e VALIDATE_CSS_PRETTIER=false \
+    -e VALIDATE_GRAPHQL_PRETTIER=false \
+    -e VALIDATE_HTML_PRETTIER=false \
+    -e VALIDATE_JAVASCRIPT_PRETTIER=false \
+    -e VALIDATE_JSON_PRETTIER=false \
+    -e VALIDATE_JSONC_PRETTIER=false \
+    -e VALIDATE_JSX_PRETTIER=false \
+    -e VALIDATE_MARKDOWN_PRETTIER=false \
+    -e VALIDATE_TSX_PRETTIER=false \
+    -e VALIDATE_TYPESCRIPT_PRETTIER=false \
+    -e VALIDATE_VUE_PRETTIER=false \
+    -e VALIDATE_YAML_PRETTIER=false \
     -v ./:/tmp/lint \
     ghcr.io/super-linter/super-linter:slim-latest

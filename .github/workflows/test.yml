@@ -5,7 +5,7 @@ on:
   push:
     branches:
       - main
-      - 'releases/*'
+      - "releases/*"
   workflow_dispatch:
 
 permissions:
@@ -139,6 +139,6 @@ jobs:
           persist-credentials: false
       - uses: ./
         with:
-          prebuilt-version: '0.7.6'
+          prebuilt-version: "0.7.6"
           prebuilt-verify: minisign
           pkgs: just,bat,cargo-show-asm,zoxide

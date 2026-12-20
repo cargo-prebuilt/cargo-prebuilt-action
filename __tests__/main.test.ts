@@ -1,15 +1,15 @@
-import { jest } from '@jest/globals'
+import { jest } from "@jest/globals";
 
 //const { run } = await import('../src/main.js')
 
-describe('main.ts', () => {
-  beforeEach(() => {})
+describe("main.ts", () => {
+  beforeEach(() => {});
 
   afterEach(() => {
-    jest.resetAllMocks()
-  })
+    jest.resetAllMocks();
+  });
 
-  it('null', async () => {
-    expect(true).toBe(true)
-  })
-})
+  it("null", async () => {
+    expect(true).toBe(true);
+  });
+});
