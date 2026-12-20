@@ -48,11 +48,11 @@ jobs:
           persist-credentials: false
       - uses: ./
         with:
-          pkgs: just,mise@2026.8.7,bacon@3.35.0
+          pkgs: just,mise@2026.8.7,bacon@3.24.0
       - run: just --version
       - run: which just
-      - run: rtx --version
-      - run: '[[ "$(bacon --version)" == "bacon 2.11.0" ]]'
+      - run: mise --version
+      - run: '[[ "$(bacon --version)" == "bacon 3.24.0" ]]'
   test-macos-tools:
     runs-on: macos-latest
     steps:
@@ -61,11 +61,11 @@ jobs:
           persist-credentials: false
       - uses: ./
         with:
-          pkgs: just,mise@2026.8.7,bacon@3.35.0
+          pkgs: just,mise@2026.8.7,bacon@3.24.0
       - run: just --version
       - run: which just
-      - run: rtx --version
-      - run: '[[ "$(bacon --version)" == "bacon 2.11.0" ]]'
+      - run: mise --version
+      - run: '[[ "$(bacon --version)" == "bacon 3.24.0" ]]'
   test-windows-tools:
     runs-on: windows-latest
     steps:
@@ -74,12 +74,12 @@ jobs:
           persist-credentials: false
       - uses: ./
         with:
-          pkgs: just,bacon@2.11.0
+          pkgs: just,bacon@3.24.0
       - shell: bash
         run: just --version
       - run: where.exe just
       - shell: bash
-        run: '[[ "$(bacon --version)" == "bacon 2.11.0" ]]'
+        run: '[[ "$(bacon --version)" == "bacon 3.24.0" ]]'
   test-dup:
     runs-on: ubuntu-latest
     steps:
@@ -88,13 +88,13 @@ jobs:
           persist-credentials: false
       - uses: ./
         with:
-          pkgs: just@1.14.0
-      - run: '[[ "$(just --version)" == "just 1.14.0" ]]'
+          pkgs: just@1.52.0
+      - run: '[[ "$(just --version)" == "just 1.52.0" ]]'
       - uses: ./
         with:
           out: false
-          pkgs: just@1.14.0
-      - run: '[[ "$(just --version)" == "just 1.14.0" ]]'
+          pkgs: just@1.52.0
+      - run: '[[ "$(just --version)" == "just 1.52.0" ]]'
       - run: which just
   test-minisign:
     strategy:
@@ -112,7 +112,7 @@ jobs:
       - uses: ./
         with:
           prebuilt-verify: minisign
-          pkgs: just@1.14.0
+          pkgs: just@1.52.0
   test-target:
     runs-on: ubuntu-latest
     steps:
@@ -121,7 +121,7 @@ jobs:
           persist-credentials: false
       - uses: ./
         with:
-          pkgs: just,mise@2026.8.7,bacon@3.35.0
+          pkgs: just,mise@2026.8.7,bacon@3.24.0
           target: aarch64-unknown-linux-musl
       - run: which just
   test-next:
