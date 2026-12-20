@@ -141,4 +141,4 @@ jobs:
         with:
           prebuilt-version: '0.7.6'
           prebuilt-verify: minisign
-          pkgs: just,bat,cargo-asm,zoxide
+          pkgs: just,bat,cargo-show-asm,zoxide
