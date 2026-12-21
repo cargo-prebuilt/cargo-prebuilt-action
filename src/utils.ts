@@ -10,7 +10,8 @@ export async function getVersions(): Promise<string[]> {
     "git ls-remote --tags --refs https://github.com/cargo-prebuilt/cargo-prebuilt.git",
   );
 
-  const re = /v((\d+)\.(\d+)\.(\d+))[^-]/g;
+  // Match whole tag names only, so prereleases like `v0.7.10-rc.1` are skipped.
+  const re = /refs\/tags\/v(\d+\.\d+\.\d+)\r?$/gm;
   const tmp = [...output.stdout.matchAll(re)].map((a) => {
     return a[1];
   });

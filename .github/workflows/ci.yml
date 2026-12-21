@@ -46,4 +46,7 @@ jobs:
         run: pnpm run typecheck
 
       - name: Test
-        run: pnpm run all
+        run: pnpm run test
+
+      - name: Package
+        run: pnpm run package

@@ -17254,7 +17254,7 @@ function info(message) {
 }
 // src/utils.ts
 async function getVersions() {
-	return [...(await getExecOutput("git ls-remote --tags --refs https://github.com/cargo-prebuilt/cargo-prebuilt.git")).stdout.matchAll(/v((\d+)\.(\d+)\.(\d+))[^-]/g)].map((a) => {
+	return [...(await getExecOutput("git ls-remote --tags --refs https://github.com/cargo-prebuilt/cargo-prebuilt.git")).stdout.matchAll(/refs\/tags\/v(\d+\.\d+\.\d+)\r?$/gm)].map((a) => {
 		return a[1];
 	}).toSorted(compareVersions);
 }
